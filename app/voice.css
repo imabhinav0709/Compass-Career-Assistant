@@ -1,0 +1,212 @@
+.suggestions,
+.applied,
+.recLine,
+.recTime,
+.recLine span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.suggestions {
+  overflow: auto;
+  scrollbar-width: none;
+  margin: 0 auto 9px;
+  max-width: 1100px;
+}
+.suggestions button,
+.applied span {
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: #076b58;
+  background: #fff;
+  border: 1px solid #cbe4db;
+  border-radius: 30px;
+  padding: 7px 11px;
+}
+.suggestions button:hover,
+.applied span {
+  background: #e6f7ef;
+}
+.applied {
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+.applied span {
+  padding: 4px 8px;
+}
+.applied button {
+  font-size: 12px;
+  color: #146250;
+}
+.roleIndex {
+  font-size: 12px;
+  padding: 3px 6px;
+  border-radius: 6px;
+  background: #e7f3ef;
+  margin-right: 6px;
+  color: #12755f;
+}
+.listing.spotlight {
+  border-color: #00836b;
+  box-shadow: 0 0 0 2px #bde9d8;
+}
+.mic {
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.mic[hidden] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.capturing .compose {
+  display: none;
+}
+.recorder {
+  width: 100%;
+  min-width: 0;
+  padding: 9px;
+  background: white;
+  border: 1px solid #d1e7dd;
+  border-radius: 22px;
+  box-shadow: 0 4px 18px #14493912;
+}
+.recLine {
+  justify-content: space-between;
+  gap: 5px;
+}
+.recLine button {
+  flex: none;
+  padding: 9px;
+  color: #506661;
+}
+.recLine span {
+  font-size: 14px;
+  color: #375d53;
+}
+.recLine .send,
+.recLine .send:hover {
+  width: 42px;
+  height: 42px;
+  color: white;
+}
+.recLine .stopVoice {
+  color: #c54141;
+  background: #fff0ed;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  justify-content: center;
+}
+.recLine canvas {
+  flex: 1;
+  min-width: 10px;
+  height: 32px;
+}
+.recTime {
+  font-variant-numeric: tabular-nums;
+}
+.recTime i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #e85151;
+}
+.recHint {
+  font-size: 12px;
+  text-align: center;
+  color: #526b63;
+  margin: 5px 0 0;
+}
+.recLine audio {
+  min-width: 0;
+  flex: 1;
+  height: 44px;
+}
+.mine audio {
+  display: block;
+  width: min(285px, 60vw);
+  height: 42px;
+  margin-bottom: 6px;
+}
+.voiceError {
+  position: absolute;
+  bottom: 100%;
+  background: white;
+  color: #933b32;
+  padding: 9px 16px;
+  border-radius: 12px;
+  font-size: 13px;
+  max-width: 95%;
+  box-shadow: 0 1px 8px #203f3322;
+}
+.spin {
+  animation: rotate 1.5s linear infinite;
+}
+@keyframes rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (max-width: 840px) {
+  .recHint {
+    font-size: 11px;
+  }
+  .suggestions button {
+    padding: 7px 10px;
+  }
+  .recLine button {
+    padding: 7px;
+  }
+}
+@media (max-width: 840px) {
+  main.withJobs {
+    flex-direction: column;
+  }
+  main.withJobs > article:first-of-type {
+    display: block;
+    flex: none;
+    order: 2;
+    background: #f8f9f9;
+  }
+  main.withJobs article > :not(.dock) {
+    display: none;
+  }
+  main.withJobs > div.explorer,
+  main.withJobs > div.explorer.expanded {
+    position: relative;
+    inset: auto;
+    flex: 1;
+    min-height: 0;
+    z-index: 0;
+  }
+  main.withJobs .bottom {
+    display: none;
+  }
+  main.withJobs .dock {
+    background: white;
+    padding-top: 5px;
+  }
+  main.withJobs .compareBar {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+  main.withJobs .compose {
+    background: #f4f7f6;
+  }
+  main.withJobs .suggestions {
+    margin-bottom: 4px;
+  }
+}
+
+.suggestions button {
+  flex: none;
+}
+.suggestions {
+  min-width: 0;
+}
+.dock {
+  min-width: 0;
+}

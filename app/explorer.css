@@ -1,0 +1,532 @@
+button.jobsButton {
+  font-size: 14px;
+  gap: 6px;
+  font-weight: 600;
+  border: 1px solid #d8e6e2;
+  color: #076650;
+  padding: 8px 12px;
+  border-radius: 22px;
+}
+button.jobsButton[aria-pressed="true"] {
+  background: #dcf5ea;
+  border-color: transparent;
+}
+.explorer {
+  display: flex;
+  flex-direction: column;
+  background: #f4f7f6;
+  flex: 0 0 clamp(395px, 33vw, 540px);
+  min-width: 0;
+  border-left: 1px solid #dbe4e0;
+  font-size: 14px;
+  color: #183631;
+  overflow-wrap: anywhere;
+}
+.explorer.expanded {
+  flex-basis: min(52vw, 850px);
+}
+.explorerHead,
+.explorerHead span,
+.localSearch,
+.remoteSearch,
+.tabs,
+.resultCount,
+.compareBar,
+.jobTitle,
+.jobActions,
+.jobActions label,
+.explorer a,
+.facts,
+.chips,
+.chips span,
+.profileEdit,
+.emptyJobs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.explorerHead {
+  height: 76px;
+  flex: none;
+  padding: 0 16px 0 20px;
+  background: white;
+  border-bottom: 1px solid #e1eae6;
+}
+.explorerHead span {
+  padding: 10px;
+  background: #dff6ec;
+  border-radius: 12px;
+  color: #007762;
+}
+.explorerHead h2 {
+  font-size: 19px;
+  letter-spacing: -0.5px;
+  margin-right: auto;
+}
+.explorerHead button svg {
+  width: 19px;
+  height: 19px;
+}
+.exploreBody,
+.matrix {
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.settings {
+  padding: 16px;
+  background: white;
+  border-bottom: 1px solid #e1eae6;
+}
+.explorer input:not([type="checkbox"], [type="range"]),
+.explorer select,
+.explorer textarea {
+  background: white;
+  border: 1px solid #d9e4df;
+  min-width: 0;
+  width: 100%;
+  border-radius: 10px;
+  min-height: 38px;
+  padding: 9px 11px;
+  color: #183631;
+  font:
+    14px "Segoe UI",
+    sans-serif;
+}
+.explorer input:focus,
+.explorer textarea:focus,
+.explorer select:focus {
+  outline: 2px solid #62ba9f;
+}
+.explorer input[type="checkbox"],
+.explorer input[type="range"] {
+  accent-color: #00836b;
+}
+.explorer input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+.explorer .remoteSearch {
+  position: relative;
+  gap: 0;
+  align-items: center;
+}
+.explorer .remoteSearch input {
+  padding: 12px 46px 12px 14px;
+  background: #f4f7f6;
+  border-color: transparent;
+}
+.remoteSearch button {
+  position: absolute;
+  right: 3px;
+  color: #06725a;
+}
+.explorer button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.profileEdit {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #006752;
+  background: #edf9f3;
+  width: 100%;
+  padding: 11px 12px;
+  font-weight: 600;
+}
+.profileEdit svg:last-child {
+  margin-left: auto;
+}
+.profileEdit[aria-expanded="true"] svg:last-child {
+  transform: rotate(180deg);
+}
+.preferences,
+.filterFields {
+  padding: 14px 0 4px;
+}
+.explorer label {
+  font-size: 12px;
+  text-transform: capitalize;
+  font-weight: 600;
+  min-width: 0;
+}
+.explorer label :is(input, select, textarea) {
+  display: block;
+  margin-top: 4px;
+}
+.explorer input[type="range"] {
+  height: 36px;
+  padding: 0;
+}
+.explorer textarea {
+  resize: vertical;
+  field-sizing: fixed;
+  min-height: 62px;
+}
+.pairs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.preferences .pairs {
+  margin: 10px 0;
+}
+.preferences button,
+.filterFields button,
+.emptyJobs button,
+.return {
+  color: #03765e;
+  font-weight: 600;
+}
+.explorer p,
+.note {
+  font-size: 13px;
+  color: #556e68;
+  line-height: 1.48;
+}
+.preferences p {
+  margin: 4px 0 12px;
+}
+.explorer .primary,
+.explorer a {
+  color: white;
+  background: #00836b;
+  font-weight: 600;
+  font-size: 13px;
+  border-radius: 10px;
+  padding: 9px 14px;
+  justify-content: center;
+  text-decoration: none;
+}
+.explorer .primary:enabled:hover,
+.explorer a:hover {
+  background: #00614f;
+}
+.tabs {
+  border-bottom: 1px solid #e3ebe8;
+  gap: 18px;
+  margin: 7px 0 12px;
+}
+.tabs button {
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  color: #62756f;
+  font-weight: 600;
+  padding: 10px 4px;
+}
+.tabs button[aria-pressed="true"] {
+  border-color: #00836b;
+  color: #00745e;
+}
+.localSearch {
+  margin-top: 9px;
+}
+.localSearch button {
+  padding: 10px 13px;
+  white-space: nowrap;
+  border: 1px solid #d9e4df;
+  font-size: 13px;
+  font-weight: 600;
+}
+.localSearch button[aria-expanded="true"] {
+  background: #e1f6ed;
+  color: #07775d;
+}
+.resultCount {
+  justify-content: space-between;
+  margin: 12px 0 -7px;
+  font-size: 13px;
+}
+.resultCount select {
+  width: auto;
+  border: none;
+  padding: 0;
+  color: #42635b;
+  font-size: 13px;
+  min-height: 26px;
+}
+.listing,
+.emptyJobs {
+  margin: 13px 14px;
+  border: 1px solid #dde6e3;
+  background: white;
+  border-radius: 16px;
+  padding: 17px;
+  box-shadow: 0 2px 5px #09392e05;
+}
+.jobTitle {
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.jobTitle > div:first-child {
+  font-size: 16px;
+  letter-spacing: -0.25px;
+}
+.jobTitle p {
+  margin-top: 3px;
+  letter-spacing: 0;
+}
+.score {
+  background: #e6f7ef;
+  color: #03624d;
+  text-align: center;
+  padding: 5px 10px;
+  border-radius: 11px;
+  flex: none;
+  width: fit-content;
+}
+.score strong {
+  display: block;
+  font-size: 18px;
+  line-height: 1.25;
+}
+.score span,
+.unknown {
+  font-size: 11px;
+  white-space: nowrap;
+}
+.unknown {
+  color: #6d726e;
+}
+.facts {
+  font-size: 13px;
+  color: #516864;
+  margin: 12px 0 6px;
+}
+.chips {
+  gap: 5px;
+  flex-wrap: wrap;
+  margin: 10px 0;
+}
+.chips span {
+  background: #eff3f5;
+  color: #405a61;
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 7px;
+  gap: 4px;
+}
+.chips .yes {
+  background: #e2f6ed;
+  color: #006649;
+}
+.chips .gap {
+  background: #fff1db;
+  color: #86520f;
+}
+.listing summary {
+  font-size: 13px;
+  color: #126b5a;
+  font-weight: 600;
+  padding: 8px 0;
+}
+.factor {
+  margin: 5px 0 9px;
+  font-size: 13px;
+}
+.factor b {
+  display: block;
+}
+.listing details p {
+  margin-bottom: 8px;
+}
+.jobActions {
+  border-top: 1px solid #e4ece9;
+  padding-top: 11px;
+  margin-top: 6px;
+}
+.jobActions label {
+  margin-right: auto;
+  cursor: pointer;
+  font-size: 13px;
+}
+.jobActions button[aria-pressed="true"] {
+  color: #00836b;
+  background: #e3f6ed;
+}
+.compareBar {
+  background: white;
+  border-top: 1px solid #dae6e0;
+  padding: 15px 17px;
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+.compareBar span {
+  margin-right: auto;
+}
+.emptyJobs {
+  flex-direction: column;
+  text-align: center;
+  padding: 35px 20px;
+}
+.emptyJobs h3 {
+  margin: 3px 0;
+}
+.note {
+  padding: 12px 17px 0;
+}
+.matrix {
+  padding: 0 14px 12px;
+}
+.matrix table {
+  width: 100%;
+  table-layout: fixed;
+  border-spacing: 0;
+  background: white;
+  border-radius: 13px;
+}
+.matrix caption {
+  font-size: 18px;
+  text-align: left;
+  padding: 0 0 12px;
+  font-weight: 600;
+}
+.matrix th,
+.matrix td {
+  padding: 13px;
+  text-align: left;
+  border: 1px solid #e7ede9;
+  vertical-align: top;
+}
+.matrix th {
+  position: sticky;
+  top: 0;
+  background: #e5f5ed;
+  z-index: 1;
+}
+.matrix small {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #647673;
+  margin-bottom: 6px;
+}
+.matrix .chips {
+  margin: 0;
+}
+.return {
+  margin: 8px;
+}
+@media (max-width: 1450px) {
+  main.withJobs:has(.expanded) aside:not(.show) {
+    display: none;
+  }
+  main.withJobs:has(.expanded) header .mobile {
+    display: flex;
+    margin: 0;
+  }
+}
+@media (min-width: 781px) and (max-width: 1450px) {
+  main.withJobs aside.show {
+    display: flex;
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 10;
+  }
+  main.withJobs .shade {
+    z-index: 9;
+    background: #132e2633;
+  }
+}
+@media (max-width: 1200px) {
+  main.withJobs aside:not(.show) {
+    display: none;
+  }
+  main.withJobs header .mobile {
+    display: flex;
+    margin: 0;
+  }
+}
+@media (max-height: 760px) {
+  .explorerHead {
+    height: 65px;
+  }
+}
+@media (max-width: 960px) {
+  .explorer.expanded {
+    position: fixed;
+    inset: 0;
+    z-index: 7;
+  }
+}
+@media (max-width: 840px) {
+  .explorer {
+    position: fixed;
+    inset: 0;
+    z-index: 7;
+    border: none;
+  }
+  .explorerHead {
+    height: 66px;
+  }
+  .explorerHead .size {
+    display: none;
+  }
+  .compareBar {
+    padding-bottom: max(15px, env(safe-area-inset-bottom));
+  }
+
+  main.withJobs aside {
+    display: none;
+  }
+  .matrix table:has(th:nth-child(3)) {
+    min-width: 585px;
+  }
+  .matrix {
+    padding: 0 8px 12px;
+  }
+  .matrix th,
+  .matrix td {
+    padding: 10px;
+  }
+  .matrix .chips span {
+    max-width: 100%;
+  }
+}
+@media (max-width: 520px) {
+  button.jobsButton span {
+    display: none;
+  }
+  button.jobsButton {
+    border: 0;
+    padding: 7px;
+  }
+  button.jobsButton svg {
+    width: 20px;
+    height: 20px;
+  }
+  .explorer .settings input:not([type="checkbox"], [type="range"]),
+  .explorer .settings textarea {
+    font-size: 16px;
+  }
+  .compareBar {
+    gap: 4px;
+    padding-inline: 10px;
+  }
+  .jobActions {
+    gap: 4px;
+  }
+}
+@media (max-width: 355px) {
+  header .bot {
+    display: none;
+  }
+  .jobActions label {
+    font-size: 12px;
+  }
+  .jobActions a {
+    padding: 8px;
+  }
+}
+.localSearch button {
+  flex: none;
+}
+.explorer .localSearch input[type="search"] {
+  flex: 1;
+  width: 0;
+}
+.explorer .jobActions label {
+  white-space: nowrap;
+}
